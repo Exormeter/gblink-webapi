@@ -1,0 +1,38 @@
+{
+  "name": "gblink-webapi",
+  "version": "1.0.0",
+  "description": "TypeScript API for GBLink WebUSB devices",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --watch --format esm,cjs --dts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "webusb",
+    "usb",
+    "gameboy"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@types/w3c-web-usb": "^1.0.14",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.2"
+  }
+}
